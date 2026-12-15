@@ -1,6 +1,7 @@
 package com.essenza.sms_gateway.modules.SmsCore.infrastructure.inbound.rest;
 
-import com.essenza.sms_gateway.modules.SmsCore.application.input.QuerySmsEnvioUseCase;
+import com.essenza.sms_gateway.modules.SmsCore.application.input.envio.FindSmsEnvioByIdUseCase;
+import com.essenza.sms_gateway.modules.SmsCore.application.input.envio.SearchSmsEnviosUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.application.input.RefreshSmsRoutingUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.PageResult;
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SmsEnvioDetalleResponse;
@@ -31,13 +32,14 @@ import java.util.UUID;
 @Tag(name = "SMS Log", description = "Log de envíos: con qué proveedor y cuenta se envió cada SMS")
 public class SmsEnvioController {
 
-    private final QuerySmsEnvioUseCase queryUseCase;
+    private final FindSmsEnvioByIdUseCase findByIdUseCase;
+    private final SearchSmsEnviosUseCase searchUseCase;
     private final RefreshSmsRoutingUseCase refreshUseCase;
 
     @Operation(summary = "Detalle de un envío", description = "Estado, proveedor/cuenta final e intentos")
     @GetMapping("/envios/{envioId}")
     public ResponseEntity<SmsEnvioDetalleResponse> findById(@PathVariable UUID envioId) {
-        return queryUseCase.findById(envioId)
+        return findByIdUseCase.findById(envioId)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
@@ -57,7 +59,7 @@ public class SmsEnvioController {
                 .destino(destino).estado(estado).tipoMensaje(tipoMensaje).proveedor(proveedor)
                 .desde(desde).hasta(hasta).page(page).size(size)
                 .build();
-        return ResponseEntity.ok(queryUseCase.search(filter));
+        return ResponseEntity.ok(searchUseCase.search(filter));
     }
 
     @Operation(summary = "Recargar rutas", description = "Descarta la caché para tomar cambios hechos en sms_ruta / sms_ruta_paso / sms_cuenta")

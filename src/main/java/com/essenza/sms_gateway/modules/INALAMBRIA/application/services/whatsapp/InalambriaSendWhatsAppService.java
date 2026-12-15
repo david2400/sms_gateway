@@ -1,6 +1,6 @@
-package com.essenza.sms_gateway.modules.INALAMBRIA.application.services;
+package com.essenza.sms_gateway.modules.INALAMBRIA.application.services.whatsapp;
 
-import com.essenza.sms_gateway.modules.INALAMBRIA.application.input.Sms.InalambriaSendWhatsAppUseCase;
+import com.essenza.sms_gateway.modules.INALAMBRIA.application.input.whatsapp.InalambriaSendWhatsAppUseCase;
 import com.essenza.sms_gateway.modules.INALAMBRIA.infrastructure.outbound.providers.inalambria.InalambriaSmsSender;
 import com.essenza.sms_gateway.modules.SmsCore.application.input.SendWhatsAppUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SendWhatsAppRequest;

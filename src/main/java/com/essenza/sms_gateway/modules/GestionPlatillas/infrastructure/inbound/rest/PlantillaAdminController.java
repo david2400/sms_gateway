@@ -4,7 +4,8 @@ import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.Actual
 import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.CambiarEstadoPlantillaUseCase;
 import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.CrearPlantillaUseCase;
 import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.ListarPlantillasUseCase;
-import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.ObtenerPlantillaUseCase;
+import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.plantilla.ObtenerPlantillaPorIdUseCase;
+import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.plantilla.ObtenerPlantillaPorCodigoUseCase;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.EstadoPlantillaRequest;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.PlantillaRequest;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.PlantillaResponse;
@@ -34,7 +35,8 @@ import java.util.List;
 public class PlantillaAdminController {
 
     private final ListarPlantillasUseCase listarPlantillas;
-    private final ObtenerPlantillaUseCase obtenerPlantilla;
+    private final ObtenerPlantillaPorIdUseCase obtenerPlantilla;
+    private final ObtenerPlantillaPorCodigoUseCase obtenerPlantillaPorCodigo;
     private final CrearPlantillaUseCase crearPlantilla;
     private final ActualizarPlantillaUseCase actualizarPlantilla;
     private final CambiarEstadoPlantillaUseCase cambiarEstadoPlantilla;
@@ -55,7 +57,7 @@ public class PlantillaAdminController {
     @Operation(summary = "Obtener plantilla por código")
     @GetMapping("/codigo/{codigo}")
     public PlantillaResponse obtenerPorCodigo(@PathVariable String codigo) {
-        return obtenerPlantilla.obtenerPorCodigo(codigo);
+        return obtenerPlantillaPorCodigo.obtenerPorCodigo(codigo);
     }
 
     @Operation(summary = "Crear plantilla",

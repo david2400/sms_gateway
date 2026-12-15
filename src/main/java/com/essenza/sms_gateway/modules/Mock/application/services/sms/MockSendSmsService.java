@@ -1,6 +1,6 @@
-package com.essenza.sms_gateway.modules.Mock.application.services;
+package com.essenza.sms_gateway.modules.Mock.application.services.sms;
 
-import com.essenza.sms_gateway.modules.Mock.application.input.MockSendSmsUseCase;
+import com.essenza.sms_gateway.modules.Mock.application.input.sms.MockSendSmsUseCase;
 import com.essenza.sms_gateway.modules.Mock.infrastructure.outbound.providers.MockSmsSender;
 import com.essenza.sms_gateway.modules.SmsCore.application.input.SendSmsByProviderUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SendSmsRequest;

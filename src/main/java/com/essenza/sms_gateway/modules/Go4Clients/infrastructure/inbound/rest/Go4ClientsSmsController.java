@@ -1,6 +1,8 @@
 package com.essenza.sms_gateway.modules.Go4Clients.infrastructure.inbound.rest;
 
-import com.essenza.sms_gateway.modules.Go4Clients.application.input.Go4ClientsCampaignUseCase;
+import com.essenza.sms_gateway.modules.Go4Clients.application.input.campaign.CreateGo4ClientsCampaignUseCase;
+import com.essenza.sms_gateway.modules.Go4Clients.application.input.campaign.GetGo4ClientsCampaignReportUseCase;
+import com.essenza.sms_gateway.modules.Go4Clients.application.input.campaign.SendGo4ClientsCampaignMessagesUseCase;
 import com.essenza.sms_gateway.modules.Go4Clients.application.input.Go4ClientsSendSmsUseCase;
 import com.essenza.sms_gateway.modules.Go4Clients.domain.dto.CreateGo4ClientsCampaignRequest;
 import com.essenza.sms_gateway.modules.Go4Clients.domain.dto.SendGo4ClientsCampaignMessagesRequest;
@@ -34,7 +36,9 @@ import org.springframework.web.bind.annotation.RestController;
 public class Go4ClientsSmsController {
 
     private final Go4ClientsSendSmsUseCase sendSmsUseCase;
-    private final Go4ClientsCampaignUseCase campaignUseCase;
+    private final CreateGo4ClientsCampaignUseCase createCampaignUseCase;
+    private final SendGo4ClientsCampaignMessagesUseCase sendCampaignMessagesUseCase;
+    private final GetGo4ClientsCampaignReportUseCase getCampaignReportUseCase;
 
     @Operation(summary = "Enviar SMS por Go4Clients",
             description = "Usa la ruta GO4CLIENTS del tipo de mensaje (3 intentos por cuenta) y queda en el log")
@@ -48,7 +52,7 @@ public class Go4ClientsSmsController {
     @Operation(summary = "Crear campaña", description = "Crea la campaña en Go4Clients. Sin reintentos ni log.")
     @PostMapping("/campaigns")
     public ResponseEntity<Go4ClientsCampaignResult> createCampaign(@Valid @RequestBody CreateGo4ClientsCampaignRequest request) {
-        return toResponse(campaignUseCase.create(request));
+        return toResponse(createCampaignUseCase.create(request));
     }
 
     @Operation(summary = "Enviar mensajes de una campaña", description = "Envía el mensaje a la lista de destinatarios de la campaña")
@@ -56,7 +60,7 @@ public class Go4ClientsSmsController {
     public ResponseEntity<Go4ClientsCampaignResult> sendMessages(
             @PathVariable String campaignId,
             @Valid @RequestBody SendGo4ClientsCampaignMessagesRequest request) {
-        return toResponse(campaignUseCase.sendMessages(campaignId, request));
+        return toResponse(sendCampaignMessagesUseCase.sendMessages(campaignId, request));
     }
 
     @Operation(summary = "Reporte de campaña", description = "Totales de entregados, fallidos y pendientes según Go4Clients")
@@ -64,7 +68,7 @@ public class Go4ClientsSmsController {
     public ResponseEntity<Go4ClientsCampaignReport> report(
             @PathVariable String campaignId,
             @RequestParam(required = false) String cuenta) {
-        Go4ClientsCampaignReport report = campaignUseCase.report(campaignId, cuenta);
+        Go4ClientsCampaignReport report = getCampaignReportUseCase.report(campaignId, cuenta);
         return ResponseEntity.status(report.isSuccess() ? HttpStatus.OK : HttpStatus.BAD_GATEWAY).body(report);
     }
 

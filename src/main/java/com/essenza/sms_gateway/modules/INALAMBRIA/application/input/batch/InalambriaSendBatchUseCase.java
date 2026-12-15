@@ -1,4 +1,4 @@
-package com.essenza.sms_gateway.modules.INALAMBRIA.application.input.Sms;
+package com.essenza.sms_gateway.modules.INALAMBRIA.application.input.batch;
 
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SendSmsBatchRequest;
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SmsBatchResponse;

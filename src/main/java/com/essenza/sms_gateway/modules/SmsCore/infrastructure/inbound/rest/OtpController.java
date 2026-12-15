@@ -1,7 +1,10 @@
 package com.essenza.sms_gateway.modules.SmsCore.infrastructure.inbound.rest;
 
-import com.essenza.sms_gateway.modules.SmsCore.application.input.SendOtpUseCase;
-import com.essenza.sms_gateway.modules.SmsCore.application.input.SmsAvailabilityUseCase;
+import com.essenza.sms_gateway.modules.SmsCore.application.input.otp.SendCustomOtpUseCase;
+import com.essenza.sms_gateway.modules.SmsCore.application.input.otp.SendAutoOtpUseCase;
+import com.essenza.sms_gateway.modules.SmsCore.application.input.otp.SendDefaultOtpUseCase;
+import com.essenza.sms_gateway.modules.SmsCore.application.input.routing.CheckSmsAvailabilityUseCase;
+import com.essenza.sms_gateway.modules.SmsCore.application.input.routing.GetPrimarySmsProviderUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.otp.OtpSendResult;
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.otp.SendOtpRequest;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.MessageType;
@@ -34,8 +37,11 @@ import org.springframework.web.bind.annotation.RestController;
 @Tag(name = "OTP", description = "Envío de códigos OTP y OTP con actualización de PIN")
 public class OtpController {
 
-    private final SendOtpUseCase sendOtpUseCase;
-    private final SmsAvailabilityUseCase availabilityUseCase;
+    private final SendCustomOtpUseCase sendOtpUseCase;
+    private final SendAutoOtpUseCase sendAutoOtpUseCase;
+    private final SendDefaultOtpUseCase sendDefaultOtpUseCase;
+    private final CheckSmsAvailabilityUseCase availabilityUseCase;
+    private final GetPrimarySmsProviderUseCase primaryProviderUseCase;
 
     @Operation(summary = "Enviar OTP personalizado", description = "El cliente envía el código y el mensaje ({OTP} se reemplaza)")
     @PostMapping("/otp/send")
@@ -58,7 +64,7 @@ public class OtpController {
             @RequestParam(required = false) String cuenta) {
         String finalMessage = message != null && !message.isBlank()
                 ? message : "Your verification code is: {OTP}. Valid for " + expirationMinutes + " minutes.";
-        return toResponse(sendOtpUseCase.sendAutoGenerate(phoneNumber, finalMessage, expirationMinutes, cuenta));
+        return toResponse(sendAutoOtpUseCase.sendAutoGenerate(phoneNumber, finalMessage, expirationMinutes, cuenta));
     }
 
     @Operation(summary = "Enviar OTP simple", description = "Código auto-generado con mensaje por defecto")
@@ -67,7 +73,7 @@ public class OtpController {
             @RequestParam String phoneNumber,
             @Parameter(description = "Cuenta a usar primero (SmsCuenta.codigo); opcional")
             @RequestParam(required = false) String cuenta) {
-        return toResponse(sendOtpUseCase.sendWithDefaultMessage(phoneNumber, cuenta));
+        return toResponse(sendDefaultOtpUseCase.sendWithDefaultMessage(phoneNumber, cuenta));
     }
 
     @Operation(summary = "Enviar OTP con PIN",
@@ -92,7 +98,7 @@ public class OtpController {
     public ResponseEntity<OtpStatusResponse> checkStatus() {
         return ResponseEntity.ok(OtpStatusResponse.builder()
                 .available(availabilityUseCase.isAvailable(MessageType.OTP))
-                .provider(availabilityUseCase.primaryProvider(MessageType.OTP).orElse("Sin ruta OTP"))
+                .provider(primaryProviderUseCase.primaryProvider(MessageType.OTP).orElse("Sin ruta OTP"))
                 .timestamp(System.currentTimeMillis())
                 .build());
     }

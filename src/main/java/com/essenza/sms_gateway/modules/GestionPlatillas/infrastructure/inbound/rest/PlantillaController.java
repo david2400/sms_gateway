@@ -1,6 +1,7 @@
 package com.essenza.sms_gateway.modules.GestionPlatillas.infrastructure.inbound.rest;
 
-import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.ConsultarPlantillaUseCase;
+import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.plantilla.DescribirPlantillaUseCase;
+import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.plantilla.PrevisualizarPlantillaUseCase;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.PlantillaDefinicionResponse;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.PlantillaPreviewRequest;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.PlantillaPreviewResponse;
@@ -25,12 +26,13 @@ import org.springframework.web.bind.annotation.RestController;
 @Tag(name = "SMS Plantillas", description = "Consulta y previsualización de plantillas activas")
 public class PlantillaController {
 
-    private final ConsultarPlantillaUseCase templateUseCase;
+    private final DescribirPlantillaUseCase describirPlantilla;
+    private final PrevisualizarPlantillaUseCase previsualizarPlantilla;
 
     @Operation(summary = "Definición de una plantilla", description = "Contenido y variables que se deben enviar. 422 si no existe o está inactiva.")
     @GetMapping("/{codigo}")
     public PlantillaDefinicionResponse describe(@PathVariable String codigo) {
-        return templateUseCase.describe(codigo);
+        return describirPlantilla.describe(codigo);
     }
 
     @Operation(summary = "Previsualizar plantilla",
@@ -38,6 +40,6 @@ public class PlantillaController {
                     + "y las partes SMS. No envía ni registra nada. 400 con la lista de errores por variable.")
     @PostMapping("/{codigo}/previsualizar")
     public PlantillaPreviewResponse preview(@PathVariable String codigo, @Valid @RequestBody PlantillaPreviewRequest request) {
-        return templateUseCase.preview(codigo, request.getVariables());
+        return previsualizarPlantilla.preview(codigo, request.getVariables());
     }
 }

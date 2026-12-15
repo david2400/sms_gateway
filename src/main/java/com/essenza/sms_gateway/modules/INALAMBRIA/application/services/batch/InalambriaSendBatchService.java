@@ -1,6 +1,6 @@
-package com.essenza.sms_gateway.modules.INALAMBRIA.application.services;
+package com.essenza.sms_gateway.modules.INALAMBRIA.application.services.batch;
 
-import com.essenza.sms_gateway.modules.INALAMBRIA.application.input.Sms.InalambriaSendBatchUseCase;
+import com.essenza.sms_gateway.modules.INALAMBRIA.application.input.batch.InalambriaSendBatchUseCase;
 import com.essenza.sms_gateway.modules.INALAMBRIA.infrastructure.outbound.providers.inalambria.InalambriaSmsSender;
 import com.essenza.sms_gateway.modules.SmsCore.application.input.SendSmsBatchUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SendSmsBatchRequest;
