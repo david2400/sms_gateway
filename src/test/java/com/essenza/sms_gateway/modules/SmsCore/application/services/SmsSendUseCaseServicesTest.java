@@ -1,6 +1,7 @@
 package com.essenza.sms_gateway.modules.SmsCore.application.services;
 
-import com.essenza.sms_gateway.modules.SmsCore.application.input.ResolveSmsContentUseCase;
+import com.essenza.sms_gateway.modules.SmsCore.application.services.sms.SmsSendService;
+import com.essenza.sms_gateway.modules.SmsCore.application.input.content.ResolveSmsContentUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.application.services.sms.SendSmsBatchService;
 import com.essenza.sms_gateway.modules.SmsCore.application.services.sms.SendSmsByProviderService;
 import com.essenza.sms_gateway.modules.SmsCore.application.services.sms.SmsDispatchFactory;

@@ -1,6 +1,6 @@
 package com.essenza.sms_gateway.modules.SmsCore.application.services.sms;
 
-import com.essenza.sms_gateway.modules.SmsCore.application.input.SendSmsByProviderUseCase;
+import com.essenza.sms_gateway.modules.SmsCore.application.input.sms.SendSmsByProviderUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SendSmsRequest;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchChannel;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchResult;

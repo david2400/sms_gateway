@@ -1,4 +1,4 @@
-package com.essenza.sms_gateway.modules.SmsCore.application.input;
+package com.essenza.sms_gateway.modules.SmsCore.application.input.envio;
 
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.PageResult;
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SmsEnvioDetalleResponse;

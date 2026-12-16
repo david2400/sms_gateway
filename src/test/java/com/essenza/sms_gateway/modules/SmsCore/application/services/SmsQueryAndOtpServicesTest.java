@@ -2,6 +2,7 @@ package com.essenza.sms_gateway.modules.SmsCore.application.services;
 
 import com.essenza.sms_gateway.modules.SmsCore.application.services.envio.FindSmsEnvioByIdService;
 import com.essenza.sms_gateway.modules.SmsCore.application.services.envio.SearchSmsEnviosService;
+import com.essenza.sms_gateway.modules.SmsCore.application.services.envio.SmsEnvioQueryService;
 import com.essenza.sms_gateway.modules.SmsCore.application.services.otp.*;
 import com.essenza.sms_gateway.modules.SmsCore.application.services.routing.*;
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.PageResult;

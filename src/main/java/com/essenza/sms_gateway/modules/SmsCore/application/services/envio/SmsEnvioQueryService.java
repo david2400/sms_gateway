@@ -1,7 +1,7 @@
-package com.essenza.sms_gateway.modules.SmsCore.application.services;
+package com.essenza.sms_gateway.modules.SmsCore.application.services.envio;
 
-import com.essenza.sms_gateway.modules.SmsCore.application.input.QuerySmsEnvioUseCase;
-import com.essenza.sms_gateway.modules.SmsCore.application.input.RefreshSmsRoutingUseCase;
+import com.essenza.sms_gateway.modules.SmsCore.application.input.envio.QuerySmsEnvioUseCase;
+import com.essenza.sms_gateway.modules.SmsCore.application.input.routing.RefreshSmsRoutingUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.application.input.envio.FindSmsEnvioByIdUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.application.input.envio.SearchSmsEnviosUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.PageResult;

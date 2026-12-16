@@ -1,6 +1,6 @@
 package com.essenza.sms_gateway.modules.SmsCore.application.services.sms;
 
-import com.essenza.sms_gateway.modules.SmsCore.application.input.ResolveSmsContentUseCase;
+import com.essenza.sms_gateway.modules.SmsCore.application.input.content.ResolveSmsContentUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SendSmsRequest;
 import com.essenza.sms_gateway.modules.SmsCore.domain.exception.SmsContenidoException;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.MessageType;

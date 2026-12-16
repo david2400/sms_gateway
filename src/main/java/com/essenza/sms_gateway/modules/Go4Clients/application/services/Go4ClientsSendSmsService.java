@@ -2,7 +2,7 @@ package com.essenza.sms_gateway.modules.Go4Clients.application.services;
 
 import com.essenza.sms_gateway.modules.Go4Clients.application.input.Go4ClientsSendSmsUseCase;
 import com.essenza.sms_gateway.modules.Go4Clients.infrastructure.outbound.providers.Go4ClientsSmsSender;
-import com.essenza.sms_gateway.modules.SmsCore.application.input.SendSmsByProviderUseCase;
+import com.essenza.sms_gateway.modules.SmsCore.application.input.sms.SendSmsByProviderUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SendSmsRequest;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchResult;
 import lombok.RequiredArgsConstructor;

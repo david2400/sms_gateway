@@ -1,4 +1,4 @@
-package com.essenza.sms_gateway.modules.SmsCore.application.input;
+package com.essenza.sms_gateway.modules.SmsCore.application.input.whatsapp;
 
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SendWhatsAppRequest;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchResult;

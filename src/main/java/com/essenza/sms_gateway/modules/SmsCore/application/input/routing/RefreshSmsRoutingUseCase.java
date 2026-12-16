@@ -1,4 +1,4 @@
-package com.essenza.sms_gateway.modules.SmsCore.application.input;
+package com.essenza.sms_gateway.modules.SmsCore.application.input.routing;
 
 /**
  * Recarga la configuración de rutas/cuentas desde BD (descarta la caché).

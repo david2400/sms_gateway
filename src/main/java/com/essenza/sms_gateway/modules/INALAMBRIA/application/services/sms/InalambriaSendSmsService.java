@@ -4,8 +4,8 @@ import com.essenza.sms_gateway.modules.INALAMBRIA.application.input.sms.Inalambr
 import com.essenza.sms_gateway.modules.INALAMBRIA.domain.dto.Sms.InalambriaSendSmsRequest;
 import com.essenza.sms_gateway.modules.INALAMBRIA.infrastructure.outbound.mappers.inalambria.InalambriaSmsMapper;
 import com.essenza.sms_gateway.modules.INALAMBRIA.infrastructure.outbound.providers.inalambria.InalambriaSmsSender;
-import com.essenza.sms_gateway.modules.SmsCore.application.input.ResolveSmsContentUseCase;
-import com.essenza.sms_gateway.modules.SmsCore.application.input.SendSmsByProviderUseCase;
+import com.essenza.sms_gateway.modules.SmsCore.application.input.content.ResolveSmsContentUseCase;
+import com.essenza.sms_gateway.modules.SmsCore.application.input.sms.SendSmsByProviderUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchResult;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.SmsDispatch;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.contenido.ResolvedContent;

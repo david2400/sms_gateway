@@ -1,6 +1,6 @@
 package com.essenza.sms_gateway.modules.SmsCore.infrastructure.inbound.rest;
 
-import com.essenza.sms_gateway.modules.SmsCore.application.input.SendWhatsAppUseCase;
+import com.essenza.sms_gateway.modules.SmsCore.application.input.whatsapp.SendWhatsAppUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SendWhatsAppRequest;
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SmsEnvioResponse;
 import com.essenza.sms_gateway.modules.SmsCore.shared.SmsHttpStatusMapper;

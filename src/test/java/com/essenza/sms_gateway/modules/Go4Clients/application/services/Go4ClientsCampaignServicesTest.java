@@ -15,7 +15,7 @@ import com.essenza.sms_gateway.modules.Go4Clients.application.input.campaign.Cre
 import com.essenza.sms_gateway.modules.Go4Clients.application.input.campaign.GetGo4ClientsCampaignReportUseCase;
 import com.essenza.sms_gateway.modules.Go4Clients.application.input.campaign.SendGo4ClientsCampaignMessagesUseCase;
 import com.essenza.sms_gateway.modules.Go4Clients.infrastructure.inbound.rest.Go4ClientsSmsController;
-import com.essenza.sms_gateway.modules.SmsCore.application.input.SendSmsByProviderUseCase;
+import com.essenza.sms_gateway.modules.SmsCore.application.input.sms.SendSmsByProviderUseCase;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;

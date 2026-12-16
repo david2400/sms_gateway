@@ -16,9 +16,9 @@ import com.essenza.sms_gateway.modules.Mock.application.services.sms.MockSendSms
 import com.essenza.sms_gateway.modules.INALAMBRIA.infrastructure.inbound.rest.InalambriaSmsController;
 import com.essenza.sms_gateway.modules.INALAMBRIA.infrastructure.inbound.rest.InalambriaWhatsAppController;
 import com.essenza.sms_gateway.modules.Mock.infrastructure.inbound.rest.MockSmsController;
-import com.essenza.sms_gateway.modules.SmsCore.application.input.SendSmsBatchUseCase;
-import com.essenza.sms_gateway.modules.SmsCore.application.input.SendSmsByProviderUseCase;
-import com.essenza.sms_gateway.modules.SmsCore.application.input.SendSmsUseCase;
+import com.essenza.sms_gateway.modules.SmsCore.application.input.sms.SendSmsBatchUseCase;
+import com.essenza.sms_gateway.modules.SmsCore.application.input.sms.SendSmsByProviderUseCase;
+import com.essenza.sms_gateway.modules.SmsCore.application.input.sms.SendSmsUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchChannel;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchResult;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchStatus;

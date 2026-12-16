@@ -1,4 +1,4 @@
-package com.essenza.sms_gateway.modules.SmsCore.application.input;
+package com.essenza.sms_gateway.modules.SmsCore.application.input.content;
 
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.MessageType;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.contenido.ResolvedContent;

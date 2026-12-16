@@ -1,6 +1,7 @@
 package com.essenza.sms_gateway.modules.SmsCore.application.services;
 
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SendWhatsAppRequest;
+import com.essenza.sms_gateway.modules.SmsCore.application.services.whatsapp.WhatsAppSendService;
 import com.essenza.sms_gateway.modules.SmsCore.domain.exception.SmsContenidoException;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchChannel;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchResult;

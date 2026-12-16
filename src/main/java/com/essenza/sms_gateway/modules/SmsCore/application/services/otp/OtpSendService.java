@@ -1,7 +1,7 @@
-package com.essenza.sms_gateway.modules.SmsCore.application.services;
+package com.essenza.sms_gateway.modules.SmsCore.application.services.otp;
 
-import com.essenza.sms_gateway.modules.SmsCore.application.input.SendOtpUseCase;
-import com.essenza.sms_gateway.modules.SmsCore.application.input.SmsAvailabilityUseCase;
+import com.essenza.sms_gateway.modules.SmsCore.application.input.otp.SendOtpUseCase;
+import com.essenza.sms_gateway.modules.SmsCore.application.input.routing.SmsAvailabilityUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.application.input.otp.SendAutoOtpUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.application.input.otp.SendCustomOtpUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.application.input.otp.SendDefaultOtpUseCase;
