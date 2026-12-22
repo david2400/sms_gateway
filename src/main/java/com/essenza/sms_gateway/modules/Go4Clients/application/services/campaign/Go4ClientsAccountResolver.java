@@ -1,8 +1,8 @@
 package com.essenza.sms_gateway.modules.Go4Clients.application.services.campaign;
 
 import com.essenza.sms_gateway.modules.Go4Clients.domain.model.Go4ClientsCampaignResult;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.ProviderAccount;
-import com.essenza.sms_gateway.modules.SmsCore.domain.ports.ProviderAccountQueryPort;
+import com.essenza.sms_gateway.shared.common.sms.model.ProviderAccount;
+import com.essenza.sms_gateway.shared.common.sms.spi.ProviderAccountQuerySpi;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -14,7 +14,7 @@ public class Go4ClientsAccountResolver {
 
     private static final String PROVIDER_CODE = "GO4CLIENTS";
 
-    private final ProviderAccountQueryPort accountQuery;
+    private final ProviderAccountQuerySpi accountQuery;
 
     public Optional<ProviderAccount> resolve(String cuenta) {
         return cuenta == null || cuenta.isBlank()

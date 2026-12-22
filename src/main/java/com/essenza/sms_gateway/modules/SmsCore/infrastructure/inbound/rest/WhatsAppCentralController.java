@@ -1,9 +1,9 @@
 package com.essenza.sms_gateway.modules.SmsCore.infrastructure.inbound.rest;
 
 import com.essenza.sms_gateway.modules.SmsCore.application.input.whatsapp.SendWhatsAppUseCase;
-import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SendWhatsAppRequest;
-import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SmsEnvioResponse;
-import com.essenza.sms_gateway.modules.SmsCore.shared.SmsHttpStatusMapper;
+import com.essenza.sms_gateway.shared.common.sms.dto.SendWhatsAppRequest;
+import com.essenza.sms_gateway.shared.common.sms.dto.SmsEnvioResponse;
+import com.essenza.sms_gateway.shared.common.sms.util.SmsHttpStatusMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;

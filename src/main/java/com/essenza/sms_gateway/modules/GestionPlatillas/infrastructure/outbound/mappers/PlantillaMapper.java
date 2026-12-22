@@ -1,13 +1,9 @@
 package com.essenza.sms_gateway.modules.GestionPlatillas.infrastructure.outbound.mappers;
 
-import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.PlantillaRequest;
-import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.PlantillaResponse;
-import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.PlantillaVariableRequest;
-import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.PlantillaVariableResponse;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.model.Plantilla;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.model.PlantillaVariable;
-import com.essenza.sms_gateway.modules.GestionPlatillas.infrastructure.outbound.persistence.entity.PlantillaSmsEntity;
-import com.essenza.sms_gateway.modules.GestionPlatillas.infrastructure.outbound.persistence.entity.PlantillaSmsVariableEntity;
+import com.essenza.sms_gateway.modules.GestionPlatillas.infrastructure.outbound.persistence.mysql.entity.PlantillaSmsEntity;
+import com.essenza.sms_gateway.modules.GestionPlatillas.infrastructure.outbound.persistence.mysql.entity.PlantillaSmsVariableEntity;
 import org.mapstruct.Builder;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -25,28 +21,6 @@ import java.util.List;
  */
 @Mapper(componentModel = "spring", builder = @Builder(disableBuilder = true), unmappedTargetPolicy = ReportingPolicy.ERROR)
 public interface PlantillaMapper {
-
-    // ---------- API ----------
-
-    @Mapping(target = "id", ignore = true)
-    @Mapping(target = "tipoMensajeId", ignore = true)
-    @Mapping(target = "version", ignore = true)
-    @Mapping(target = "fechaModificacion", ignore = true)
-    @Mapping(target = "eliminado", ignore = true)
-    @Mapping(target = "usrCrea", ignore = true)
-    @Mapping(target = "usrMod", ignore = true)
-    @Mapping(target = "createdAt", ignore = true)
-    @Mapping(target = "updatedAt", ignore = true)
-    Plantilla toModel(PlantillaRequest request);
-
-    @Mapping(target = "id", ignore = true)
-    @Mapping(target = "orden", ignore = true)
-    PlantillaVariable toModel(PlantillaVariableRequest request);
-
-    @Mapping(target = "fechaCreacion", ignore = true)
-    PlantillaResponse toResponse(Plantilla plantilla);
-
-    PlantillaVariableResponse toResponse(PlantillaVariable variable);
 
     // ---------- Persistencia ----------
 

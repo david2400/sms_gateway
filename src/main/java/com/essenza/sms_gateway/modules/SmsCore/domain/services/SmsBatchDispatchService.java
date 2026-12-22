@@ -1,16 +1,16 @@
 package com.essenza.sms_gateway.modules.SmsCore.domain.services;
 
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchChannel;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchResult;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchStatus;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.MessageType;
+import com.essenza.sms_gateway.shared.common.sms.model.DispatchResult;
+import com.essenza.sms_gateway.shared.common.sms.model.DispatchStatus;
+import com.essenza.sms_gateway.shared.common.sms.model.MessageType;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.PlanResolution;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.RouteStep;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.SendOutcome;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.SmsDispatch;
-import com.essenza.sms_gateway.modules.SmsCore.domain.ports.SmsBatchSenderPort;
-import com.essenza.sms_gateway.modules.SmsCore.domain.ports.SmsDispatchLogPort;
-import com.essenza.sms_gateway.modules.SmsCore.domain.ports.SmsSenderPort;
+import com.essenza.sms_gateway.shared.common.sms.model.SendOutcome;
+import com.essenza.sms_gateway.shared.common.sms.model.SmsDispatch;
+import com.essenza.sms_gateway.shared.common.sms.spi.SmsBatchSenderPort;
+import com.essenza.sms_gateway.modules.SmsCore.application.output.repository.SmsDispatchLogPort;
+import com.essenza.sms_gateway.shared.common.sms.spi.SmsSenderPort;
 import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;

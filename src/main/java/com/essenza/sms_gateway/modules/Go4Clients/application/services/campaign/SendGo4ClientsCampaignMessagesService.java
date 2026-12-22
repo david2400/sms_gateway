@@ -1,9 +1,9 @@
 package com.essenza.sms_gateway.modules.Go4Clients.application.services.campaign;
 
 import com.essenza.sms_gateway.modules.Go4Clients.application.input.campaign.SendGo4ClientsCampaignMessagesUseCase;
-import com.essenza.sms_gateway.modules.Go4Clients.domain.dto.SendGo4ClientsCampaignMessagesRequest;
+import com.essenza.sms_gateway.modules.Go4Clients.domain.dto.campaign.SendGo4ClientsCampaignMessagesRequest;
 import com.essenza.sms_gateway.modules.Go4Clients.domain.model.Go4ClientsCampaignResult;
-import com.essenza.sms_gateway.modules.Go4Clients.domain.ports.Go4ClientsCampaignPort;
+import com.essenza.sms_gateway.modules.Go4Clients.application.output.gateway.Go4ClientsCampaignPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

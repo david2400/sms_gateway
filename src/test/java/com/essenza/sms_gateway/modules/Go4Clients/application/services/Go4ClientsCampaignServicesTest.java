@@ -3,19 +3,21 @@ package com.essenza.sms_gateway.modules.Go4Clients.application.services;
 import com.essenza.sms_gateway.modules.Go4Clients.application.services.campaign.CreateGo4ClientsCampaignService;
 import com.essenza.sms_gateway.modules.Go4Clients.application.services.campaign.GetGo4ClientsCampaignReportService;
 import com.essenza.sms_gateway.modules.Go4Clients.application.services.campaign.Go4ClientsAccountResolver;
+import com.essenza.sms_gateway.modules.Go4Clients.application.services.campaign.Go4ClientsCampaignService;
 import com.essenza.sms_gateway.modules.Go4Clients.application.services.campaign.SendGo4ClientsCampaignMessagesService;
-import com.essenza.sms_gateway.modules.Go4Clients.domain.dto.CreateGo4ClientsCampaignRequest;
-import com.essenza.sms_gateway.modules.Go4Clients.domain.dto.SendGo4ClientsCampaignMessagesRequest;
+import com.essenza.sms_gateway.modules.Go4Clients.application.services.sms.Go4ClientsSendSmsService;
+import com.essenza.sms_gateway.modules.Go4Clients.domain.dto.campaign.CreateGo4ClientsCampaignRequest;
+import com.essenza.sms_gateway.modules.Go4Clients.domain.dto.campaign.SendGo4ClientsCampaignMessagesRequest;
 import com.essenza.sms_gateway.modules.Go4Clients.domain.model.Go4ClientsCampaignReport;
 import com.essenza.sms_gateway.modules.Go4Clients.domain.model.Go4ClientsCampaignResult;
-import com.essenza.sms_gateway.modules.Go4Clients.domain.ports.Go4ClientsCampaignPort;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.ProviderAccount;
-import com.essenza.sms_gateway.modules.SmsCore.domain.ports.ProviderAccountQueryPort;
+import com.essenza.sms_gateway.modules.Go4Clients.application.output.gateway.Go4ClientsCampaignPort;
+import com.essenza.sms_gateway.shared.common.sms.model.ProviderAccount;
+import com.essenza.sms_gateway.shared.common.sms.spi.ProviderAccountQuerySpi;
+import com.essenza.sms_gateway.shared.common.sms.spi.ProviderSmsDispatchSpi;
 import com.essenza.sms_gateway.modules.Go4Clients.application.input.campaign.CreateGo4ClientsCampaignUseCase;
 import com.essenza.sms_gateway.modules.Go4Clients.application.input.campaign.GetGo4ClientsCampaignReportUseCase;
 import com.essenza.sms_gateway.modules.Go4Clients.application.input.campaign.SendGo4ClientsCampaignMessagesUseCase;
 import com.essenza.sms_gateway.modules.Go4Clients.infrastructure.inbound.rest.Go4ClientsSmsController;
-import com.essenza.sms_gateway.modules.SmsCore.application.input.sms.SendSmsByProviderUseCase;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
@@ -32,7 +34,7 @@ import static org.mockito.Mockito.*;
 
 class Go4ClientsCampaignServicesTest {
 
-    private final ProviderAccountQueryPort accounts = mock(ProviderAccountQueryPort.class);
+    private final ProviderAccountQuerySpi accounts = mock(ProviderAccountQuerySpi.class);
     private final Go4ClientsCampaignPort campaigns = mock(Go4ClientsCampaignPort.class);
     private final ProviderAccount account = ProviderAccount.builder().code("MAIN").providerCode("GO4CLIENTS").build();
     private CreateGo4ClientsCampaignService create;
@@ -109,9 +111,9 @@ class Go4ClientsCampaignServicesTest {
     @Test
     void springWiresSpecificUseCasesAndCompatibilityFacade() {
         new ApplicationContextRunner()
-                .withBean(ProviderAccountQueryPort.class, () -> accounts)
+                .withBean(ProviderAccountQuerySpi.class, () -> accounts)
                 .withBean(Go4ClientsCampaignPort.class, () -> campaigns)
-                .withBean(SendSmsByProviderUseCase.class, () -> mock(SendSmsByProviderUseCase.class))
+                .withBean(ProviderSmsDispatchSpi.class, () -> mock(ProviderSmsDispatchSpi.class))
                 .withUserConfiguration(Go4ClientsAccountResolver.class, CreateGo4ClientsCampaignService.class,
                         SendGo4ClientsCampaignMessagesService.class, GetGo4ClientsCampaignReportService.class,
                         Go4ClientsSendSmsService.class, Go4ClientsCampaignService.class, Go4ClientsSmsController.class)

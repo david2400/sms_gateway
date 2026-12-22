@@ -1,7 +1,7 @@
 package com.essenza.sms_gateway.modules.INALAMBRIA.application.input.sms;
 
-import com.essenza.sms_gateway.modules.INALAMBRIA.domain.dto.Sms.InalambriaSendSmsRequest;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchResult;
+import com.essenza.sms_gateway.modules.INALAMBRIA.domain.dto.sms.InalambriaSendSmsRequest;
+import com.essenza.sms_gateway.shared.common.sms.model.DispatchResult;
 
 /**
  * Envío de SMS solo por cuentas de Inalambria (ruta INALAMBRIA + tipo en BD).

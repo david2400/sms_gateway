@@ -1,6 +1,6 @@
 package com.essenza.sms_gateway.modules.Go4Clients.infrastructure.outbound.mappers;
 
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.ProviderAccount;
+import com.essenza.sms_gateway.shared.common.sms.model.ProviderAccount;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.MapperFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;

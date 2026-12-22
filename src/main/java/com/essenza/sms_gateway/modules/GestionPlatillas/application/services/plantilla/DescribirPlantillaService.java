@@ -1,11 +1,11 @@
 package com.essenza.sms_gateway.modules.GestionPlatillas.application.services.plantilla;
 
 import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.plantilla.DescribirPlantillaUseCase;
-import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.PlantillaDefinicionResponse;
-import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.PlantillaVariableInfo;
+import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.plantilla.PlantillaDefinicionResponse;
+import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.plantilla.PlantillaVariableInfo;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.model.CompiledTemplate;
-import com.essenza.sms_gateway.modules.GestionPlatillas.domain.ports.PlantillaQueryPort;
-import com.essenza.sms_gateway.modules.SmsCore.domain.exception.SmsContenidoException;
+import com.essenza.sms_gateway.modules.GestionPlatillas.application.output.repository.PlantillaQueryPort;
+import com.essenza.sms_gateway.shared.common.sms.exception.SmsContenidoException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

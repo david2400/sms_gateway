@@ -1,10 +1,10 @@
 package com.essenza.sms_gateway.modules.SmsCore.infrastructure.outbound.mappers;
 
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.ProviderAccount;
-import com.essenza.sms_gateway.modules.SmsCore.domain.ports.SecretCipherPort;
-import com.essenza.sms_gateway.modules.SmsCore.infrastructure.outbound.adapters.EnvSecretResolver;
-import com.essenza.sms_gateway.modules.SmsCore.infrastructure.outbound.persistence.entity.CuentaEntity;
-import com.essenza.sms_gateway.modules.SmsCore.infrastructure.outbound.persistence.entity.ProveedorEntity;
+import com.essenza.sms_gateway.shared.common.sms.model.ProviderAccount;
+import com.essenza.sms_gateway.modules.SmsCore.application.output.crypto.SecretCipherPort;
+import com.essenza.sms_gateway.modules.SmsCore.infrastructure.outbound.adapter.EnvSecretResolver;
+import com.essenza.sms_gateway.modules.SmsCore.infrastructure.outbound.persistence.mysql.entity.CuentaEntity;
+import com.essenza.sms_gateway.modules.SmsCore.infrastructure.outbound.persistence.mysql.entity.ProveedorEntity;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;

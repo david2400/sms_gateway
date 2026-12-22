@@ -1,10 +1,10 @@
 package com.essenza.sms_gateway.modules.INALAMBRIA.application.services.batch;
 
 import com.essenza.sms_gateway.modules.INALAMBRIA.application.input.batch.InalambriaSendBatchUseCase;
-import com.essenza.sms_gateway.modules.INALAMBRIA.infrastructure.outbound.providers.inalambria.InalambriaSmsSender;
-import com.essenza.sms_gateway.modules.SmsCore.application.input.sms.SendSmsBatchUseCase;
-import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SendSmsBatchRequest;
-import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SmsBatchResponse;
+import com.essenza.sms_gateway.modules.INALAMBRIA.domain.model.InalambriaProvider;
+import com.essenza.sms_gateway.shared.common.sms.dto.SendSmsBatchRequest;
+import com.essenza.sms_gateway.shared.common.sms.spi.SmsBatchDispatchSpi;
+import com.essenza.sms_gateway.shared.common.sms.dto.SmsBatchResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -16,10 +16,10 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class InalambriaSendBatchService implements InalambriaSendBatchUseCase {
 
-    private final SendSmsBatchUseCase sendSmsBatch;
+    private final SmsBatchDispatchSpi sendSmsBatch;
 
     @Override
     public SmsBatchResponse send(SendSmsBatchRequest request) {
-        return sendSmsBatch.send(request, InalambriaSmsSender.PROVIDER_CODE);
+        return sendSmsBatch.send(request, InalambriaProvider.CODE);
     }
 }

@@ -5,11 +5,11 @@ import com.essenza.sms_gateway.modules.SmsCore.domain.dto.otp.SendOtpRequest;
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.usuario.ActualizarUsuarioDto;
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.usuario.ActualizarUsuarioResult;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchChannel;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchResult;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchStatus;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.MessageType;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.SmsDispatch;
-import com.essenza.sms_gateway.modules.SmsCore.domain.ports.UsuarioServicePort;
+import com.essenza.sms_gateway.shared.common.sms.model.DispatchResult;
+import com.essenza.sms_gateway.shared.common.sms.model.DispatchStatus;
+import com.essenza.sms_gateway.shared.common.sms.model.MessageType;
+import com.essenza.sms_gateway.shared.common.sms.model.SmsDispatch;
+import com.essenza.sms_gateway.modules.SmsCore.application.output.gateway.UsuarioServicePort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

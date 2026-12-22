@@ -1,10 +1,10 @@
 package com.essenza.sms_gateway.modules.SmsCore.application.services.sms;
 
 import com.essenza.sms_gateway.modules.SmsCore.application.input.sms.SendSmsByProviderUseCase;
-import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SendSmsRequest;
+import com.essenza.sms_gateway.shared.common.sms.dto.SendSmsRequest;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchChannel;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchResult;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.SmsDispatch;
+import com.essenza.sms_gateway.shared.common.sms.model.DispatchResult;
+import com.essenza.sms_gateway.shared.common.sms.model.SmsDispatch;
 import com.essenza.sms_gateway.modules.SmsCore.domain.services.SmsDispatchService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

@@ -7,7 +7,7 @@ import com.essenza.sms_gateway.modules.SmsCore.application.input.routing.CheckSm
 import com.essenza.sms_gateway.modules.SmsCore.application.input.routing.GetPrimarySmsProviderUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.otp.OtpSendResult;
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.otp.SendOtpRequest;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.MessageType;
+import com.essenza.sms_gateway.shared.common.sms.model.MessageType;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;

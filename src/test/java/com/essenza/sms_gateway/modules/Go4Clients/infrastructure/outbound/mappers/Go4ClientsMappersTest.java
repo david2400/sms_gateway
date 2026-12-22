@@ -1,11 +1,11 @@
 package com.essenza.sms_gateway.modules.Go4Clients.infrastructure.outbound.mappers;
 
-import com.essenza.sms_gateway.modules.Go4Clients.domain.dto.Go4ClientsDestinatarioDto;
-import com.essenza.sms_gateway.modules.Go4Clients.domain.dto.api.Go4ClientsCampaignRequest;
-import com.essenza.sms_gateway.modules.Go4Clients.domain.dto.api.Go4ClientsMessagesRequest;
+import com.essenza.sms_gateway.modules.Go4Clients.domain.dto.campaign.Go4ClientsDestinatarioDto;
+import com.essenza.sms_gateway.modules.Go4Clients.domain.dto.campaign.Go4ClientsCampaignRequest;
+import com.essenza.sms_gateway.modules.Go4Clients.domain.dto.campaign.Go4ClientsMessagesRequest;
 import com.essenza.sms_gateway.modules.Go4Clients.domain.model.Go4ClientsCampaignReport;
 import com.essenza.sms_gateway.modules.Go4Clients.domain.model.Go4ClientsCampaignResult;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.ProviderAccount;
+import com.essenza.sms_gateway.shared.common.sms.model.ProviderAccount;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;

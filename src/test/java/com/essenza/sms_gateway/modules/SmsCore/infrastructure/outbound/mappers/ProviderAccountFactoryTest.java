@@ -1,12 +1,12 @@
 package com.essenza.sms_gateway.modules.SmsCore.infrastructure.outbound.mappers;
 
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.ProviderAccount;
+import com.essenza.sms_gateway.shared.common.sms.model.ProviderAccount;
 import com.essenza.sms_gateway.modules.SmsCore.infrastructure.config.SmsCoreProperties;
-import com.essenza.sms_gateway.modules.SmsCore.infrastructure.outbound.adapters.AesGcmSecretCipherAdapter;
-import com.essenza.sms_gateway.modules.SmsCore.infrastructure.outbound.adapters.EnvSecretResolver;
-import com.essenza.sms_gateway.modules.SmsCore.infrastructure.outbound.persistence.entity.CuentaEntity;
-import com.essenza.sms_gateway.modules.SmsCore.infrastructure.outbound.persistence.entity.ProveedorEntity;
-import com.essenza.sms_gateway.modules.SmsCore.shared.crypto.AesGcmCipher;
+import com.essenza.sms_gateway.modules.SmsCore.infrastructure.outbound.adapter.AesGcmSecretCipherAdapter;
+import com.essenza.sms_gateway.modules.SmsCore.infrastructure.outbound.adapter.EnvSecretResolver;
+import com.essenza.sms_gateway.modules.SmsCore.infrastructure.outbound.persistence.mysql.entity.CuentaEntity;
+import com.essenza.sms_gateway.modules.SmsCore.infrastructure.outbound.persistence.mysql.entity.ProveedorEntity;
+import com.essenza.sms_gateway.shared.common.crypto.AesGcmCipher;
 import org.junit.jupiter.api.Test;
 import org.springframework.core.env.MapPropertySource;
 import org.springframework.core.env.StandardEnvironment;

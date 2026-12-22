@@ -1,9 +1,9 @@
 package com.essenza.sms_gateway.modules.SmsCore.application.services.routing;
 
 import com.essenza.sms_gateway.modules.SmsCore.application.input.routing.RefreshSmsRoutingUseCase;
-import com.essenza.sms_gateway.modules.SmsCore.domain.ports.ProviderServiceCatalogPort;
-import com.essenza.sms_gateway.modules.SmsCore.domain.ports.RoutingPolicyPort;
-import com.essenza.sms_gateway.modules.SmsCore.domain.ports.SmsTemplatePort;
+import com.essenza.sms_gateway.modules.SmsCore.application.output.repository.ProviderServiceCatalogPort;
+import com.essenza.sms_gateway.modules.SmsCore.application.output.repository.RoutingPolicyPort;
+import com.essenza.sms_gateway.shared.common.sms.spi.SmsTemplatePort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

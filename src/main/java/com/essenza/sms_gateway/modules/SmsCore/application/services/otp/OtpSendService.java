@@ -9,7 +9,7 @@ import com.essenza.sms_gateway.modules.SmsCore.application.input.routing.CheckSm
 import com.essenza.sms_gateway.modules.SmsCore.application.input.routing.GetPrimarySmsProviderUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.otp.OtpSendResult;
 import com.essenza.sms_gateway.modules.SmsCore.domain.dto.otp.SendOtpRequest;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.MessageType;
+import com.essenza.sms_gateway.shared.common.sms.model.MessageType;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

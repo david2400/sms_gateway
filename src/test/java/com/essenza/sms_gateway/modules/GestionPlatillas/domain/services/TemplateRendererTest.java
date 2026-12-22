@@ -1,13 +1,13 @@
 package com.essenza.sms_gateway.modules.GestionPlatillas.domain.services;
 
-import com.essenza.sms_gateway.modules.SmsCore.domain.exception.SmsContenidoException;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.MessageType;
+import com.essenza.sms_gateway.shared.common.sms.exception.SmsContenidoException;
+import com.essenza.sms_gateway.shared.common.sms.model.MessageType;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.model.CompiledTemplate;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.model.RenderedSms;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.model.SmsEncoding;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.model.TemplateVariable;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.model.VariableDataType;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.contenido.VariableError;
+import com.essenza.sms_gateway.shared.common.sms.model.VariableError;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

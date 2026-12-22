@@ -1,14 +1,14 @@
 package com.essenza.sms_gateway.modules.GestionPlatillas.infrastructure.inbound.rest;
 
-import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.ActualizarPlantillaUseCase;
-import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.CambiarEstadoPlantillaUseCase;
-import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.CrearPlantillaUseCase;
-import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.ListarPlantillasUseCase;
+import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.plantilla.ActualizarPlantillaUseCase;
+import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.plantilla.CambiarEstadoPlantillaUseCase;
+import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.plantilla.CrearPlantillaUseCase;
+import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.plantilla.ListarPlantillasUseCase;
 import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.plantilla.ObtenerPlantillaPorIdUseCase;
 import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.plantilla.ObtenerPlantillaPorCodigoUseCase;
-import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.EstadoPlantillaRequest;
-import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.PlantillaRequest;
-import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.PlantillaResponse;
+import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.plantilla.EstadoPlantillaRequest;
+import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.plantilla.PlantillaRequest;
+import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.plantilla.PlantillaResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;

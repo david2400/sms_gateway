@@ -1,7 +1,7 @@
 package com.essenza.sms_gateway.modules.SmsCore.infrastructure.inbound.rest;
 
-import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SmsErrorResponse;
-import com.essenza.sms_gateway.modules.SmsCore.domain.exception.SmsContenidoException;
+import com.essenza.sms_gateway.modules.SmsCore.domain.dto.sms.SmsErrorResponse;
+import com.essenza.sms_gateway.shared.common.sms.exception.SmsContenidoException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;

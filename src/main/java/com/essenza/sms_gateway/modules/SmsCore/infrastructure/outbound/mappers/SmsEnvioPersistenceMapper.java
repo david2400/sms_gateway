@@ -1,8 +1,8 @@
 package com.essenza.sms_gateway.modules.SmsCore.infrastructure.outbound.mappers;
 
-import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SmsEnvioDetalleResponse;
-import com.essenza.sms_gateway.modules.SmsCore.infrastructure.outbound.persistence.entity.SmsEnvioEntity;
-import com.essenza.sms_gateway.modules.SmsCore.infrastructure.outbound.persistence.entity.SmsEnvioIntentoEntity;
+import com.essenza.sms_gateway.modules.SmsCore.domain.dto.envio.SmsEnvioDetalleResponse;
+import com.essenza.sms_gateway.modules.SmsCore.infrastructure.outbound.persistence.mysql.entity.SmsEnvioEntity;
+import com.essenza.sms_gateway.modules.SmsCore.infrastructure.outbound.persistence.mysql.entity.SmsEnvioIntentoEntity;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 

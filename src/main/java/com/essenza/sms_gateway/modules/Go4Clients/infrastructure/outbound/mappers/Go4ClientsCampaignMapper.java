@@ -1,9 +1,9 @@
 package com.essenza.sms_gateway.modules.Go4Clients.infrastructure.outbound.mappers;
 
-import com.essenza.sms_gateway.modules.Go4Clients.domain.dto.api.Go4ClientsCampaignRequest;
-import com.essenza.sms_gateway.modules.Go4Clients.domain.dto.api.Go4ClientsCampaignResponse;
+import com.essenza.sms_gateway.modules.Go4Clients.domain.dto.campaign.Go4ClientsCampaignRequest;
+import com.essenza.sms_gateway.modules.Go4Clients.domain.dto.campaign.Go4ClientsCampaignResponse;
 import com.essenza.sms_gateway.modules.Go4Clients.domain.model.Go4ClientsCampaignResult;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.ProviderAccount;
+import com.essenza.sms_gateway.shared.common.sms.model.ProviderAccount;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.ReportingPolicy;

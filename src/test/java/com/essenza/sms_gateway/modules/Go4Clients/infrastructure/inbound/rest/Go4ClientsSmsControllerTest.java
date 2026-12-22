@@ -1,10 +1,10 @@
 package com.essenza.sms_gateway.modules.Go4Clients.infrastructure.inbound.rest;
 
-import com.essenza.sms_gateway.modules.Go4Clients.application.input.Go4ClientsSendSmsUseCase;
+import com.essenza.sms_gateway.modules.Go4Clients.application.input.sms.Go4ClientsSendSmsUseCase;
 import com.essenza.sms_gateway.modules.Go4Clients.application.input.campaign.CreateGo4ClientsCampaignUseCase;
 import com.essenza.sms_gateway.modules.Go4Clients.application.input.campaign.GetGo4ClientsCampaignReportUseCase;
 import com.essenza.sms_gateway.modules.Go4Clients.application.input.campaign.SendGo4ClientsCampaignMessagesUseCase;
-import com.essenza.sms_gateway.modules.Go4Clients.domain.dto.CreateGo4ClientsCampaignRequest;
+import com.essenza.sms_gateway.modules.Go4Clients.domain.dto.campaign.CreateGo4ClientsCampaignRequest;
 import com.essenza.sms_gateway.modules.Go4Clients.domain.model.Go4ClientsCampaignReport;
 import com.essenza.sms_gateway.modules.Go4Clients.domain.model.Go4ClientsCampaignResult;
 import org.junit.jupiter.api.BeforeEach;

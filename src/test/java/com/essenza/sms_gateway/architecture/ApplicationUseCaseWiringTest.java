@@ -2,13 +2,13 @@ package com.essenza.sms_gateway.architecture;
 
 import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.plantilla.ObtenerPlantillaPorCodigoUseCase;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.model.Plantilla;
-import com.essenza.sms_gateway.modules.GestionPlatillas.domain.ports.PlantillaAdminPort;
-import com.essenza.sms_gateway.modules.GestionPlatillas.domain.ports.PlantillaCachePort;
-import com.essenza.sms_gateway.modules.GestionPlatillas.domain.ports.PlantillaQueryPort;
+import com.essenza.sms_gateway.modules.GestionPlatillas.application.output.repository.PlantillaAdminPort;
+import com.essenza.sms_gateway.modules.GestionPlatillas.application.output.cache.PlantillaCachePort;
+import com.essenza.sms_gateway.modules.GestionPlatillas.application.output.repository.PlantillaQueryPort;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.services.PlantillaValidator;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.services.TemplateRenderer;
 import com.essenza.sms_gateway.modules.GestionPlatillas.infrastructure.inbound.rest.PlantillaAdminController;
-import com.essenza.sms_gateway.modules.GestionPlatillas.infrastructure.outbound.mappers.PlantillaMapper;
+import com.essenza.sms_gateway.modules.GestionPlatillas.infrastructure.outbound.mappers.PlantillaApiMapper;
 import com.essenza.sms_gateway.modules.INALAMBRIA.application.services.batch.InalambriaSendBatchService;
 import com.essenza.sms_gateway.modules.INALAMBRIA.application.services.sms.InalambriaSendSmsService;
 import com.essenza.sms_gateway.modules.INALAMBRIA.application.services.whatsapp.InalambriaSendWhatsAppService;
@@ -20,10 +20,13 @@ import com.essenza.sms_gateway.modules.SmsCore.application.input.sms.SendSmsBatc
 import com.essenza.sms_gateway.modules.SmsCore.application.input.sms.SendSmsByProviderUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.application.input.sms.SendSmsUseCase;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchChannel;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchResult;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchStatus;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.MessageType;
-import com.essenza.sms_gateway.modules.SmsCore.domain.ports.*;
+import com.essenza.sms_gateway.shared.common.sms.model.DispatchResult;
+import com.essenza.sms_gateway.shared.common.sms.model.DispatchStatus;
+import com.essenza.sms_gateway.shared.common.sms.model.MessageType;
+import com.essenza.sms_gateway.modules.SmsCore.application.output.repository.ProviderAccountQueryPort;
+import com.essenza.sms_gateway.modules.SmsCore.application.output.repository.ProviderServiceCatalogPort;
+import com.essenza.sms_gateway.modules.SmsCore.application.output.repository.RoutingPolicyPort;
+import com.essenza.sms_gateway.modules.SmsCore.application.output.repository.SmsEnvioQueryPort;
 import com.essenza.sms_gateway.modules.SmsCore.domain.services.DispatchPlanner;
 import com.essenza.sms_gateway.modules.SmsCore.domain.services.OtpService;
 import com.essenza.sms_gateway.modules.SmsCore.domain.services.SmsBatchDispatchService;
@@ -69,12 +72,13 @@ class ApplicationUseCaseWiringTest {
             .withBean(SmsEnvioQueryPort.class, () -> mock(SmsEnvioQueryPort.class))
             .withBean(RoutingPolicyPort.class, () -> mock(RoutingPolicyPort.class))
             .withBean(ProviderServiceCatalogPort.class, () -> mock(ProviderServiceCatalogPort.class))
+            .withBean(ProviderAccountQueryPort.class, () -> mock(ProviderAccountQueryPort.class))
             .withBean(PlantillaAdminPort.class, () -> admin)
             .withBean(PlantillaQueryPort.class, () -> mock(PlantillaQueryPort.class))
             .withBean(PlantillaCachePort.class, () -> mock(PlantillaCachePort.class))
             .withBean(PlantillaValidator.class, () -> mock(PlantillaValidator.class))
             .withBean(TemplateRenderer.class, TemplateRenderer::new)
-            .withBean(PlantillaMapper.class, () -> Mappers.getMapper(PlantillaMapper.class))
+            .withBean(PlantillaApiMapper.class, () -> Mappers.getMapper(PlantillaApiMapper.class))
             .withBean(PlatformTransactionManager.class, () -> transactions);
 
     @Test

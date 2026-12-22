@@ -1,9 +1,9 @@
 package com.essenza.sms_gateway.modules.Mock.infrastructure.inbound.rest;
 
 import com.essenza.sms_gateway.modules.Mock.application.input.sms.MockSendSmsUseCase;
-import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SendSmsRequest;
-import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SmsEnvioResponse;
-import com.essenza.sms_gateway.modules.SmsCore.shared.SmsHttpStatusMapper;
+import com.essenza.sms_gateway.shared.common.sms.dto.SendSmsRequest;
+import com.essenza.sms_gateway.shared.common.sms.dto.SmsEnvioResponse;
+import com.essenza.sms_gateway.shared.common.sms.util.SmsHttpStatusMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;

@@ -1,10 +1,10 @@
 package com.essenza.sms_gateway.modules.GestionPlatillas.domain.services;
 
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.MessageType;
+import com.essenza.sms_gateway.shared.common.sms.model.MessageType;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.model.CompiledTemplate;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.model.TemplateSegment;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.model.TemplateVariable;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.contenido.VariableError;
+import com.essenza.sms_gateway.shared.common.sms.model.VariableError;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;

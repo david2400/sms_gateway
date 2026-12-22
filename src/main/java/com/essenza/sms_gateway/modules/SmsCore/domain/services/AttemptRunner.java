@@ -1,10 +1,10 @@
 package com.essenza.sms_gateway.modules.SmsCore.domain.services;
 
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.RouteStep;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.SendOutcome;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.SmsDispatch;
-import com.essenza.sms_gateway.modules.SmsCore.domain.ports.SmsDispatchLogPort;
-import com.essenza.sms_gateway.modules.SmsCore.domain.ports.SmsSenderPort;
+import com.essenza.sms_gateway.shared.common.sms.model.SendOutcome;
+import com.essenza.sms_gateway.shared.common.sms.model.SmsDispatch;
+import com.essenza.sms_gateway.modules.SmsCore.application.output.repository.SmsDispatchLogPort;
+import com.essenza.sms_gateway.shared.common.sms.spi.SmsSenderPort;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.UUID;

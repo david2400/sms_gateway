@@ -1,8 +1,8 @@
 package com.essenza.sms_gateway.modules.SmsCore.application.services.routing;
 
 import com.essenza.sms_gateway.modules.SmsCore.application.input.routing.CheckSmsAvailabilityUseCase;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.MessageType;
-import com.essenza.sms_gateway.modules.SmsCore.domain.ports.RoutingPolicyPort;
+import com.essenza.sms_gateway.shared.common.sms.model.MessageType;
+import com.essenza.sms_gateway.modules.SmsCore.application.output.repository.RoutingPolicyPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

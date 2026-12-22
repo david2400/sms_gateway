@@ -2,9 +2,9 @@ package com.essenza.sms_gateway.modules.GestionPlatillas.infrastructure.inbound.
 
 import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.plantilla.DescribirPlantillaUseCase;
 import com.essenza.sms_gateway.modules.GestionPlatillas.application.input.plantilla.PrevisualizarPlantillaUseCase;
-import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.PlantillaDefinicionResponse;
-import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.PlantillaPreviewRequest;
-import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.PlantillaPreviewResponse;
+import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.plantilla.PlantillaDefinicionResponse;
+import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.plantilla.PlantillaPreviewRequest;
+import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.plantilla.PlantillaPreviewResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;

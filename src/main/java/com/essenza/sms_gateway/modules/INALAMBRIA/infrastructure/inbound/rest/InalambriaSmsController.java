@@ -2,11 +2,11 @@ package com.essenza.sms_gateway.modules.INALAMBRIA.infrastructure.inbound.rest;
 
 import com.essenza.sms_gateway.modules.INALAMBRIA.application.input.batch.InalambriaSendBatchUseCase;
 import com.essenza.sms_gateway.modules.INALAMBRIA.application.input.sms.InalambriaSendSmsUseCase;
-import com.essenza.sms_gateway.modules.INALAMBRIA.domain.dto.Sms.InalambriaSendSmsRequest;
-import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SendSmsBatchRequest;
-import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SmsBatchResponse;
-import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SmsEnvioResponse;
-import com.essenza.sms_gateway.modules.SmsCore.shared.SmsHttpStatusMapper;
+import com.essenza.sms_gateway.modules.INALAMBRIA.domain.dto.sms.InalambriaSendSmsRequest;
+import com.essenza.sms_gateway.shared.common.sms.dto.SendSmsBatchRequest;
+import com.essenza.sms_gateway.shared.common.sms.dto.SmsBatchResponse;
+import com.essenza.sms_gateway.shared.common.sms.dto.SmsEnvioResponse;
+import com.essenza.sms_gateway.shared.common.sms.util.SmsHttpStatusMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;

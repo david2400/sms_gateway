@@ -1,6 +1,6 @@
-package com.essenza.sms_gateway.modules.INALAMBRIA.domain.dto.Sms;
+package com.essenza.sms_gateway.modules.INALAMBRIA.domain.dto.sms;
 
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.MessageType;
+import com.essenza.sms_gateway.shared.common.sms.model.MessageType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;

@@ -1,14 +1,14 @@
 package com.essenza.sms_gateway.modules.INALAMBRIA.application.services.sms;
 
 import com.essenza.sms_gateway.modules.INALAMBRIA.application.input.sms.InalambriaSendSmsUseCase;
-import com.essenza.sms_gateway.modules.INALAMBRIA.domain.dto.Sms.InalambriaSendSmsRequest;
-import com.essenza.sms_gateway.modules.INALAMBRIA.infrastructure.outbound.mappers.inalambria.InalambriaSmsMapper;
-import com.essenza.sms_gateway.modules.INALAMBRIA.infrastructure.outbound.providers.inalambria.InalambriaSmsSender;
-import com.essenza.sms_gateway.modules.SmsCore.application.input.content.ResolveSmsContentUseCase;
-import com.essenza.sms_gateway.modules.SmsCore.application.input.sms.SendSmsByProviderUseCase;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchResult;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.SmsDispatch;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.contenido.ResolvedContent;
+import com.essenza.sms_gateway.modules.INALAMBRIA.domain.dto.sms.InalambriaSendSmsRequest;
+import com.essenza.sms_gateway.modules.INALAMBRIA.domain.model.InalambriaSmsOptions;
+import com.essenza.sms_gateway.modules.INALAMBRIA.domain.model.InalambriaProvider;
+import com.essenza.sms_gateway.shared.common.sms.spi.ProviderSmsDispatchSpi;
+import com.essenza.sms_gateway.shared.common.sms.spi.SmsContentResolutionSpi;
+import com.essenza.sms_gateway.shared.common.sms.model.DispatchResult;
+import com.essenza.sms_gateway.shared.common.sms.model.SmsDispatch;
+import com.essenza.sms_gateway.shared.common.sms.model.ResolvedContent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -20,8 +20,8 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class InalambriaSendSmsService implements InalambriaSendSmsUseCase {
 
-    private final SendSmsByProviderUseCase sendSmsByProvider;
-    private final ResolveSmsContentUseCase contentResolver;
+    private final ProviderSmsDispatchSpi sendSmsByProvider;
+    private final SmsContentResolutionSpi contentResolver;
 
     @Override
     public DispatchResult send(InalambriaSendSmsRequest request, String idempotencyKey) {
@@ -38,18 +38,18 @@ public class InalambriaSendSmsService implements InalambriaSendSmsUseCase {
                 .idempotencyKey(idempotencyKey == null || idempotencyKey.isBlank() ? null : idempotencyKey.trim());
 
         if (request.getTemplateId() != null) {
-            builder.providerOption(InalambriaSmsMapper.OPT_TEMPLATE_ID, String.valueOf(request.getTemplateId()));
+            builder.providerOption(InalambriaSmsOptions.OPT_TEMPLATE_ID, String.valueOf(request.getTemplateId()));
         }
         if (request.getMessagePattern() != null) {
-            builder.providerOption(InalambriaSmsMapper.OPT_MESSAGE_PATTERN, request.getMessagePattern());
+            builder.providerOption(InalambriaSmsOptions.OPT_MESSAGE_PATTERN, request.getMessagePattern());
         }
         if (request.getFlashSms() != null) {
-            builder.providerOption(InalambriaSmsMapper.OPT_FLASH_SMS, String.valueOf(request.getFlashSms()));
+            builder.providerOption(InalambriaSmsOptions.OPT_FLASH_SMS, String.valueOf(request.getFlashSms()));
         }
         if (request.getUrl() != null) {
-            builder.providerOption(InalambriaSmsMapper.OPT_URL, request.getUrl());
+            builder.providerOption(InalambriaSmsOptions.OPT_URL, request.getUrl());
         }
 
-        return sendSmsByProvider.send(InalambriaSmsSender.PROVIDER_CODE, builder.build());
+        return sendSmsByProvider.send(InalambriaProvider.CODE, builder.build());
     }
 }

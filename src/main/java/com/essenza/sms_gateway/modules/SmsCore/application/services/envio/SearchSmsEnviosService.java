@@ -1,10 +1,10 @@
 package com.essenza.sms_gateway.modules.SmsCore.application.services.envio;
 
 import com.essenza.sms_gateway.modules.SmsCore.application.input.envio.SearchSmsEnviosUseCase;
-import com.essenza.sms_gateway.modules.SmsCore.domain.dto.PageResult;
-import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SmsEnvioDetalleResponse;
-import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SmsEnvioFilter;
-import com.essenza.sms_gateway.modules.SmsCore.domain.ports.SmsEnvioQueryPort;
+import com.essenza.sms_gateway.modules.SmsCore.domain.dto.envio.PageResult;
+import com.essenza.sms_gateway.modules.SmsCore.domain.dto.envio.SmsEnvioDetalleResponse;
+import com.essenza.sms_gateway.modules.SmsCore.domain.dto.envio.SmsEnvioFilter;
+import com.essenza.sms_gateway.modules.SmsCore.application.output.repository.SmsEnvioQueryPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

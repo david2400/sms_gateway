@@ -1,12 +1,12 @@
 package com.essenza.sms_gateway.modules.SmsCore.application.services.whatsapp;
 
 import com.essenza.sms_gateway.modules.SmsCore.application.input.whatsapp.SendWhatsAppUseCase;
-import com.essenza.sms_gateway.modules.SmsCore.domain.dto.SendWhatsAppRequest;
-import com.essenza.sms_gateway.modules.SmsCore.domain.exception.SmsContenidoException;
+import com.essenza.sms_gateway.shared.common.sms.dto.SendWhatsAppRequest;
+import com.essenza.sms_gateway.shared.common.sms.exception.SmsContenidoException;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchChannel;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchResult;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.MessageType;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.SmsDispatch;
+import com.essenza.sms_gateway.shared.common.sms.model.DispatchResult;
+import com.essenza.sms_gateway.shared.common.sms.model.MessageType;
+import com.essenza.sms_gateway.shared.common.sms.model.SmsDispatch;
 import com.essenza.sms_gateway.modules.SmsCore.domain.services.SmsDispatchService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

@@ -4,8 +4,8 @@ import com.essenza.sms_gateway.modules.GestionPlatillas.domain.exception.Plantil
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.model.Plantilla;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.model.PlantillaVariable;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.model.TipoMensajeRef;
-import com.essenza.sms_gateway.modules.GestionPlatillas.domain.ports.TipoMensajeConsultaPort;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.MessageType;
+import com.essenza.sms_gateway.modules.GestionPlatillas.application.output.repository.TipoMensajeConsultaPort;
+import com.essenza.sms_gateway.shared.common.sms.model.MessageType;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.model.TemplateVariable;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.model.VariableDataType;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.services.TemplateParser;

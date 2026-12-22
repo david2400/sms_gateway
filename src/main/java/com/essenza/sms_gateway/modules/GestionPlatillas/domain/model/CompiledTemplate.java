@@ -1,6 +1,6 @@
 package com.essenza.sms_gateway.modules.GestionPlatillas.domain.model;
 
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.MessageType;
+import com.essenza.sms_gateway.shared.common.sms.model.MessageType;
 import lombok.Getter;
 
 import java.util.Collections;

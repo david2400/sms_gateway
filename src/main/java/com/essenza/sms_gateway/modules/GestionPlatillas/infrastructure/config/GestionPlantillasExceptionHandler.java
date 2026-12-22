@@ -1,6 +1,6 @@
 package com.essenza.sms_gateway.modules.GestionPlatillas.infrastructure.config;
 
-import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.PlantillaErrorResponse;
+import com.essenza.sms_gateway.modules.GestionPlatillas.domain.dto.plantilla.PlantillaErrorResponse;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.exception.PlantillaConflictoException;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.exception.PlantillaNoEncontradaException;
 import com.essenza.sms_gateway.modules.GestionPlatillas.domain.exception.PlantillaValidacionException;

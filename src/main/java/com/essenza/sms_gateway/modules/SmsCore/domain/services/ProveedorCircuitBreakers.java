@@ -1,6 +1,6 @@
 package com.essenza.sms_gateway.modules.SmsCore.domain.services;
 
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.SendOutcome;
+import com.essenza.sms_gateway.shared.common.sms.model.SendOutcome;
 import io.github.resilience4j.circuitbreaker.CircuitBreaker;
 import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 import lombok.extern.slf4j.Slf4j;

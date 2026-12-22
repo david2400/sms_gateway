@@ -2,15 +2,15 @@ package com.essenza.sms_gateway.modules.SmsCore.domain.services;
 
 import com.essenza.sms_gateway.modules.SmsCore.domain.exception.DuplicateDispatchException;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchChannel;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchResult;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.DispatchStatus;
+import com.essenza.sms_gateway.shared.common.sms.model.DispatchResult;
+import com.essenza.sms_gateway.shared.common.sms.model.DispatchStatus;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.PlanResolution;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.RoutePlan;
 import com.essenza.sms_gateway.modules.SmsCore.domain.model.RouteStep;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.SendOutcome;
-import com.essenza.sms_gateway.modules.SmsCore.domain.model.SmsDispatch;
-import com.essenza.sms_gateway.modules.SmsCore.domain.ports.SmsDispatchLogPort;
-import com.essenza.sms_gateway.modules.SmsCore.domain.ports.SmsSenderPort;
+import com.essenza.sms_gateway.shared.common.sms.model.SendOutcome;
+import com.essenza.sms_gateway.shared.common.sms.model.SmsDispatch;
+import com.essenza.sms_gateway.modules.SmsCore.application.output.repository.SmsDispatchLogPort;
+import com.essenza.sms_gateway.shared.common.sms.spi.SmsSenderPort;
 import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -161,7 +161,7 @@ public class SmsDispatchService {
     }
 
     /** Compatibilidad: ver {@link DispatchPlanner#withRequestedAccount}. */
-    static RoutePlan withRequestedAccount(RoutePlan plan, com.essenza.sms_gateway.modules.SmsCore.domain.model.ProviderAccount requested) {
+    static RoutePlan withRequestedAccount(RoutePlan plan, com.essenza.sms_gateway.shared.common.sms.model.ProviderAccount requested) {
         return DispatchPlanner.withRequestedAccount(plan, requested);
     }
 
